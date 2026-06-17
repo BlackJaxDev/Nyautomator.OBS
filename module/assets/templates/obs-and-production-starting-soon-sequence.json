@@ -1,0 +1,48 @@
+{
+  "$schema": "nyautomator.template.v1",
+  "id": "obs-and-production-starting-soon-sequence",
+  "kind": "automation-workflow",
+  "title": "Starting soon sequence",
+  "group": "OBS And Production",
+  "summary": "dashboard button -> set scene -> mute mic -> start music -> countdown/log.",
+  "description": "Starting soon sequence: dashboard button -> set scene -> mute mic -> start music -> countdown/log.",
+  "rootOnly": true,
+  "generatedFrom": "docs/template-ideas.md",
+  "triggers": [
+    {
+      "id": "trigger-1",
+      "actionType": "Manual.DashboardButton",
+      "actionConfig": {
+        "ButtonText": "Starting soon sequence"
+      },
+      "actionName": "Starting soon sequence Button"
+    }
+  ],
+  "messageTemplate": "Starting soon sequence triggered.",
+  "constants": [
+    {
+      "key": "sceneName",
+      "name": "OBS Scene Name",
+      "value": "Starting Soon",
+      "type": "string"
+    },
+    {
+      "key": "inputName",
+      "name": "OBS Input Name",
+      "value": "Mic/Aux",
+      "type": "string"
+    },
+    {
+      "key": "soundFilePath",
+      "name": "Sound File Path",
+      "value": "assets/alerts/sound.wav",
+      "type": "string"
+    }
+  ],
+  "steps": [
+    "obs-scene",
+    "obs-mute-input",
+    "play-sound",
+    "log"
+  ]
+}

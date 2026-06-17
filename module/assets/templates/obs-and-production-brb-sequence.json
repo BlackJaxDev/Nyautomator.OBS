@@ -1,0 +1,67 @@
+{
+  "$schema": "nyautomator.template.v1",
+  "id": "obs-and-production-brb-sequence",
+  "kind": "automation-workflow",
+  "title": "BRB sequence",
+  "group": "OBS And Production",
+  "summary": "command/button -> switch scene -> mute mic -> pause alerts/audio -> restore after button.",
+  "description": "BRB sequence: command/button -> switch scene -> mute mic -> pause alerts/audio -> restore after button.",
+  "rootOnly": true,
+  "generatedFrom": "docs/template-ideas.md",
+  "triggers": [
+    {
+      "id": "trigger-1",
+      "actionType": "Chat.Command",
+      "actionConfig": {
+        "Command": "brbsequence",
+        "CaseSensitive": false
+      },
+      "actionName": "Chat Command !brbsequence"
+    }
+  ],
+  "messageTemplate": "{{ChatterUserName}} ran !{{CommandName}}: {{Arguments}}",
+  "constants": [
+    {
+      "key": "mediaPath",
+      "name": "Alert Media Path",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "audioPath",
+      "name": "Alert Audio Path",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "durationSeconds",
+      "name": "Alert Duration Seconds",
+      "value": 6,
+      "type": "float64"
+    },
+    {
+      "key": "playTextToSpeech",
+      "name": "Play Text To Speech",
+      "value": false,
+      "type": "boolean"
+    },
+    {
+      "key": "sceneName",
+      "name": "OBS Scene Name",
+      "value": "BRB",
+      "type": "string"
+    },
+    {
+      "key": "inputName",
+      "name": "OBS Input Name",
+      "value": "Mic/Aux",
+      "type": "string"
+    }
+  ],
+  "steps": [
+    "alert",
+    "obs-scene",
+    "obs-mute-input",
+    "log"
+  ]
+}

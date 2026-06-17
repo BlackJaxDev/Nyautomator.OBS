@@ -1,0 +1,41 @@
+{
+  "$schema": "nyautomator.template.v1",
+  "id": "obs-and-production-panic-button",
+  "kind": "automation-workflow",
+  "title": "Panic button",
+  "group": "OBS And Production",
+  "summary": "dashboard button -> mute mic/desktop -> switch safe scene -> disable risky sources.",
+  "description": "Panic button: dashboard button -> mute mic/desktop -> switch safe scene -> disable risky sources.",
+  "rootOnly": true,
+  "generatedFrom": "docs/template-ideas.md",
+  "triggers": [
+    {
+      "id": "trigger-1",
+      "actionType": "Manual.DashboardButton",
+      "actionConfig": {
+        "ButtonText": "Panic button"
+      },
+      "actionName": "Panic button Button"
+    }
+  ],
+  "messageTemplate": "Panic button triggered.",
+  "constants": [
+    {
+      "key": "sceneName",
+      "name": "OBS Scene Name",
+      "value": "Safe Scene",
+      "type": "string"
+    },
+    {
+      "key": "inputName",
+      "name": "OBS Input Name",
+      "value": "Mic/Aux",
+      "type": "string"
+    }
+  ],
+  "steps": [
+    "obs-scene",
+    "obs-mute-input",
+    "log"
+  ]
+}

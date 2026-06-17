@@ -1,0 +1,25 @@
+{
+  "$schema": "nyautomator.template.v1",
+  "id": "obs-and-production-scene-specific-audio-presets",
+  "kind": "automation-workflow",
+  "title": "Scene-specific audio presets",
+  "group": "OBS And Production",
+  "summary": "scene change -> set mute states/volume levels for relevant inputs.",
+  "description": "Scene-specific audio presets: scene change -> set mute states/volume levels for relevant inputs.",
+  "rootOnly": true,
+  "generatedFrom": "docs/template-ideas.md",
+  "triggers": [
+    {
+      "id": "trigger-1",
+      "actionType": "OBS.Event.CurrentProgramSceneChanged",
+      "actionConfig": {},
+      "actionName": "OBS Scene Changed"
+    }
+  ],
+  "messageTemplate": "OBS event fired for {{SceneName}}{{InputName}}{{EventType}}.",
+  "constants": [],
+  "steps": [
+    "debug-popup",
+    "log"
+  ]
+}

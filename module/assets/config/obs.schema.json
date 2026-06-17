@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "required": [ "connections", "autoDiscovery" ],
+  "properties": {
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [ "url" ],
+        "properties": {
+          "url": { "type": "string" },
+          "pass": {
+            "type": "string",
+            "format": "password",
+            "writeOnly": true,
+            "x-secret": true,
+            "metadata": { "secret": true }
+          },
+          "useMsgPack": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "autoDiscovery": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}

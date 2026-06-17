@@ -1,0 +1,76 @@
+{
+  "$schema": "nyautomator.template.v1",
+  "id": "obs-and-production-clip-replay-moment",
+  "kind": "automation-workflow",
+  "title": "Clip replay moment",
+  "group": "OBS And Production",
+  "summary": "command/button -> show replay/overlay source -> delay -> hide source.",
+  "description": "Clip replay moment: command/button -> show replay/overlay source -> delay -> hide source.",
+  "rootOnly": true,
+  "generatedFrom": "docs/template-ideas.md",
+  "triggers": [
+    {
+      "id": "trigger-1",
+      "actionType": "Chat.Command",
+      "actionConfig": {
+        "Command": "clip",
+        "CaseSensitive": false
+      },
+      "actionName": "Chat Command !clip"
+    }
+  ],
+  "messageTemplate": "{{ChatterUserName}} ran !{{CommandName}}: {{Arguments}}",
+  "constants": [
+    {
+      "key": "mediaPath",
+      "name": "Alert Media Path",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "audioPath",
+      "name": "Alert Audio Path",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "durationSeconds",
+      "name": "Alert Duration Seconds",
+      "value": 6,
+      "type": "float64"
+    },
+    {
+      "key": "playTextToSpeech",
+      "name": "Play Text To Speech",
+      "value": false,
+      "type": "boolean"
+    },
+    {
+      "key": "sceneName",
+      "name": "OBS Scene Name",
+      "value": "Live",
+      "type": "string"
+    },
+    {
+      "key": "sceneItemId",
+      "name": "OBS Scene Item ID",
+      "value": 0,
+      "type": "int32"
+    },
+    {
+      "key": "url",
+      "name": "URL",
+      "value": "https://example.com/webhook",
+      "type": "string"
+    }
+  ],
+  "steps": [
+    "alert",
+    "obs-enable-source",
+    "obs-disable-source",
+    "http-request",
+    "video-show",
+    "video-hide",
+    "log"
+  ]
+}

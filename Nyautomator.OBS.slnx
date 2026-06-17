@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Nyautomator.Automation.OBS/Nyautomator.Automation.OBS.csproj" />
+    <Project Path="src/Nyautomator.Module.OBS/Nyautomator.Module.OBS.csproj" />
+    <Project Path="src/Nyautomator.OBS/Nyautomator.OBS.csproj" />
+    <Project Path="src/Nyautomator.Runtime.Integrations.OBS/Nyautomator.Runtime.Integrations.OBS.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Nyautomator.Module.OBS.Tests/Nyautomator.Module.OBS.Tests.csproj" />
+  </Folder>
+</Solution>

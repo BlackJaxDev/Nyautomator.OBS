@@ -1,0 +1,25 @@
+{
+  "$schema": "nyautomator.template.v1",
+  "id": "obs-and-production-auto-recording-guard",
+  "kind": "automation-workflow",
+  "title": "Auto recording guard",
+  "group": "OBS And Production",
+  "summary": "stream online or scene switch -> ensure recording is active, log if not.",
+  "description": "Auto recording guard: stream online or scene switch -> ensure recording is active, log if not.",
+  "rootOnly": true,
+  "generatedFrom": "docs/template-ideas.md",
+  "triggers": [
+    {
+      "id": "trigger-1",
+      "actionType": "Twitch.EventSub.stream.online.1",
+      "actionConfig": {},
+      "actionName": "Stream Online"
+    }
+  ],
+  "messageTemplate": "Stream is online. Starting production workflow.",
+  "constants": [],
+  "steps": [
+    "obs-start-record",
+    "log"
+  ]
+}

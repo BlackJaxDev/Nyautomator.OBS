@@ -1,0 +1,42 @@
+{
+  "$schema": "nyautomator.template.v1",
+  "id": "obs-and-production-go-live-sequence",
+  "kind": "automation-workflow",
+  "title": "Go live sequence",
+  "group": "OBS And Production",
+  "summary": "dashboard button -> unmute mic -> switch scene -> send chat message -> start timers.",
+  "description": "Go live sequence: dashboard button -> unmute mic -> switch scene -> send chat message -> start timers.",
+  "rootOnly": true,
+  "generatedFrom": "docs/template-ideas.md",
+  "triggers": [
+    {
+      "id": "trigger-1",
+      "actionType": "Twitch.EventSub.stream.online.1",
+      "actionConfig": {},
+      "actionName": "Stream Online"
+    }
+  ],
+  "messageTemplate": "Stream is online. Starting production workflow.",
+  "constants": [
+    {
+      "key": "sceneName",
+      "name": "OBS Scene Name",
+      "value": "Live",
+      "type": "string"
+    },
+    {
+      "key": "inputName",
+      "name": "OBS Input Name",
+      "value": "Mic/Aux",
+      "type": "string"
+    }
+  ],
+  "steps": [
+    "twitch-chat",
+    "obs-scene",
+    "obs-start-record",
+    "obs-mute-input",
+    "obs-unmute-input",
+    "log"
+  ]
+}

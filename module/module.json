@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "id": "obs",
+  "displayName": "OBS Studio",
+  "description": "OBS Studio WebSocket control, events, automation nodes, and runtime connection management.",
+  "version": "0.1.0",
+  "minHostVersion": "0.0.0",
+  "entryAssembly": "Nyautomator.Module.OBS.dll",
+  "entryType": "Nyautomator.Modules.OBS.OBSModule",
+  "capabilities": [
+    "runtime.integration",
+    "automation.nodes",
+    "dashboard.cards",
+    "settings.cards",
+    "graph.templates",
+    "icons",
+    "jarvis.live-state",
+    "mcp.tools"
+  ],
+  "assetsRoot": "assets",
+  "contributions": {
+    "icons": [
+      {
+        "id": "obs",
+        "path": "icons/obs.svg"
+      }
+    ],
+    "dashboardCards": [
+      {
+        "id": "status",
+        "title": "OBS Studio",
+        "icon": "obs",
+        "renderer": "status-card",
+        "statusSource": "/modules/obs/api/status",
+        "actions": [
+          { "id": "refresh", "label": "Refresh", "method": "GET", "path": "/modules/obs/api/status" },
+          { "id": "connect", "label": "Connect", "method": "POST", "path": "/modules/obs/api/connect" }
+        ],
+        "order": 420
+      }
+    ],
+    "settingsCards": [
+      {
+        "id": "settings",
+        "title": "OBS Studio",
+        "icon": "obs",
+        "renderer": "asset-frame",
+        "configPath": "/modules/obs/config",
+        "schemaPath": "config/obs.schema.json",
+        "statusSource": "/modules/obs/api/status",
+        "assetPath": "tabs/settings.html",
+        "auth": {
+          "title": "OBS WebSocket Passwords",
+          "description": "Passwords for configured OBS WebSocket endpoints.",
+          "assetPath": "tabs/auth.html",
+          "fields": [ "connections.*.pass" ]
+        },
+        "order": 420
+      }
+    ],
+    "configurations": [
+      {
+        "id": "options",
+        "schemaPath": "config/obs.schema.json",
+        "defaults": {
+          "connections": [],
+          "autoDiscovery": true
+        }
+      }
+    ],
+    "automationAssemblies": [
+      {
+        "id": "nodes",
+        "path": "Nyautomator.Automation.OBS.dll"
+      }
+    ],
+    "runtimeParticipants": [
+      {
+        "id": "runtime",
+        "typeName": "Nyautomator.Runtime.Integrations.OBS.ObsIntegration, Nyautomator.Runtime.Integrations.OBS"
+      }
+    ],
+    "liveStateSources": [
+      {
+        "id": "live-state",
+        "method": "GET",
+        "path": "/modules/obs/api/live-state",
+        "order": 420
+      }
+    ],
+    "mcpTools": [
+      {
+        "id": "status",
+        "name": "obs.status",
+        "title": "Get OBS Status",
+        "description": "Read OBS connection, streaming, and recording status.",
+        "method": "GET",
+        "path": "/modules/obs/api/status",
+        "requiresApproval": false,
+        "order": 420
+      },
+      {
+        "id": "connect",
+        "name": "obs.connect",
+        "title": "Connect OBS",
+        "description": "Connect to configured OBS WebSocket endpoints, or to a provided endpoint.",
+        "method": "POST",
+        "path": "/modules/obs/api/connect",
+        "requiresApproval": true,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "url": { "type": "string" },
+            "pass": { "type": "string", "format": "password", "writeOnly": true },
+            "useMsgPack": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        "order": 421
+      },
+      {
+        "id": "disconnect",
+        "name": "obs.disconnect",
+        "title": "Disconnect OBS",
+        "description": "Disconnect an active OBS WebSocket endpoint.",
+        "method": "POST",
+        "path": "/modules/obs/api/disconnect",
+        "requiresApproval": true,
+        "inputSchema": {
+          "type": "object",
+          "required": [ "url" ],
+          "properties": {
+            "url": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "order": 422
+      },
+      {
+        "id": "discover",
+        "name": "obs.discover",
+        "title": "Discover OBS",
+        "description": "Scan localhost and optionally the local subnet for OBS WebSocket endpoints.",
+        "method": "POST",
+        "path": "/modules/obs/api/discover",
+        "requiresApproval": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "scanSubnet": { "type": "boolean" },
+            "extraPorts": {
+              "type": "array",
+              "items": { "type": "integer" }
+            }
+          },
+          "additionalProperties": false
+        },
+        "order": 423
+      },
+      {
+        "id": "request",
+        "name": "obs.request",
+        "title": "Send OBS Request",
+        "description": "Send a raw OBS WebSocket request through the loaded OBS module.",
+        "method": "POST",
+        "path": "/modules/obs/api/request",
+        "requiresApproval": true,
+        "inputSchema": {
+          "type": "object",
+          "required": [ "requestType" ],
+          "properties": {
+            "url": { "type": "string" },
+            "requestType": { "type": "string" },
+            "requestData": { "type": "object" },
+            "timeoutMs": { "type": "integer" }
+          },
+          "additionalProperties": false
+        },
+        "order": 424
+      }
+    ],
+    "graphTemplates": [
+      {
+        "id": "obs-and-production-starting-soon-sequence",
+        "label": "Starting Soon Sequence",
+        "description": "Prepare an OBS starting-soon scene and production cues.",
+        "category": "OBS And Production",
+        "path": "templates/obs-and-production-starting-soon-sequence.json",
+        "requiredModuleIds": [ "obs" ],
+        "order": 420
+      },
+      {
+        "id": "obs-and-production-go-live-sequence",
+        "label": "Go Live Sequence",
+        "description": "Run OBS scene and audio setup for going live.",
+        "category": "OBS And Production",
+        "path": "templates/obs-and-production-go-live-sequence.json",
+        "requiredModuleIds": [ "obs" ],
+        "order": 421
+      },
+      {
+        "id": "obs-and-production-brb-sequence",
+        "label": "BRB Sequence",
+        "description": "Switch OBS into a BRB scene and restore production state.",
+        "category": "OBS And Production",
+        "path": "templates/obs-and-production-brb-sequence.json",
+        "requiredModuleIds": [ "obs" ],
+        "order": 422
+      },
+      {
+        "id": "obs-and-production-ending-stream-sequence",
+        "label": "Ending Stream Sequence",
+        "description": "Coordinate OBS scenes and output controls when ending stream.",
+        "category": "OBS And Production",
+        "path": "templates/obs-and-production-ending-stream-sequence.json",
+        "requiredModuleIds": [ "obs" ],
+        "order": 423
+      },
+      {
+        "id": "obs-and-production-panic-button",
+        "label": "Panic Button",
+        "description": "Trigger a fast OBS safety scene and source mute workflow.",
+        "category": "OBS And Production",
+        "path": "templates/obs-and-production-panic-button.json",
+        "requiredModuleIds": [ "obs" ],
+        "order": 424
+      },
+      {
+        "id": "obs-and-production-scene-specific-audio-presets",
+        "label": "Scene Audio Presets",
+        "description": "React to OBS scene changes with scene-specific audio settings.",
+        "category": "OBS And Production",
+        "path": "templates/obs-and-production-scene-specific-audio-presets.json",
+        "requiredModuleIds": [ "obs" ],
+        "order": 425
+      },
+      {
+        "id": "obs-and-production-auto-recording-guard",
+        "label": "Auto Recording Guard",
+        "description": "Keep OBS recording behavior aligned with stream state.",
+        "category": "OBS And Production",
+        "path": "templates/obs-and-production-auto-recording-guard.json",
+        "requiredModuleIds": [ "obs" ],
+        "order": 426
+      },
+      {
+        "id": "obs-and-production-clip-replay-moment",
+        "label": "Clip Replay Moment",
+        "description": "Use OBS scenes and items for a replay or clip moment.",
+        "category": "OBS And Production",
+        "path": "templates/obs-and-production-clip-replay-moment.json",
+        "requiredModuleIds": [ "obs" ],
+        "order": 427
+      }
+    ]
+  }
+}

@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OBS Studio Settings</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: transparent;
+      --surface: #12161d;
+      --surface-2: #171d26;
+      --border: #303947;
+      --text: #eef2f6;
+      --muted: #a9b3c2;
+      --accent: #72d0ff;
+      --success: #45d483;
+      --warning: #f0b94b;
+      --danger: #ff7b7b;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      margin: 0;
+      background: transparent;
+      min-width: 0;
+    }
+
+    body {
+      overflow: hidden;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    button,
+    input,
+    label {
+      font: inherit;
+    }
+
+    .shell {
+      display: grid;
+      gap: 14px;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      padding: 14px;
+    }
+
+    .row,
+    .toolbar,
+    .status-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-line {
+      justify-content: space-between;
+    }
+
+    h2,
+    h3 {
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      font-size: 1.02rem;
+      font-weight: 760;
+    }
+
+    h3 {
+      font-size: 0.92rem;
+      font-weight: 740;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 760;
+      white-space: nowrap;
+    }
+
+    .pill.success {
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 55%, var(--border));
+    }
+
+    .pill.warning {
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 55%, var(--border));
+    }
+
+    .connections {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .connection {
+      display: grid;
+      grid-template-columns: minmax(170px, 1fr) auto auto;
+      gap: 8px;
+      align-items: center;
+      border: 1px solid color-mix(in srgb, var(--border) 88%, var(--accent));
+      border-radius: 8px;
+      background: var(--surface-2);
+      padding: 10px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      min-width: 0;
+      width: 100%;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #0d1117;
+      color: var(--text);
+      padding: 0 10px;
+    }
+
+    label.check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    button {
+      min-height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #0e131a;
+      color: var(--text);
+      padding: 0 11px;
+      cursor: pointer;
+    }
+
+    button.primary {
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+      color: #dff6ff;
+      background: #10202a;
+    }
+
+    button.danger {
+      border-color: color-mix(in srgb, var(--danger) 55%, var(--border));
+      color: #ffd7d7;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .message {
+      min-height: 20px;
+      color: var(--muted);
+    }
+
+    .message.error { color: #ffb9b9; }
+    .message.success { color: var(--success); }
+
+    .active-list,
+    .discovered-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-2);
+      padding: 9px 10px;
+    }
+
+    .url {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      color: var(--text);
+    }
+
+    @media (max-width: 680px) {
+      .connection {
+        grid-template-columns: 1fr;
+      }
+
+      .list-item {
+        align-items: stretch;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="panel">
+      <div class="status-line">
+        <div>
+          <h2>OBS Studio</h2>
+          <div class="muted" id="summary">Loading</div>
+        </div>
+        <span class="pill" id="statusPill">Unknown</span>
+      </div>
+      <div class="toolbar" style="margin-top: 12px;">
+        <button class="primary" id="connectBtn" type="button">Connect</button>
+        <button id="refreshBtn" type="button">Refresh</button>
+      </div>
+      <div class="active-list" id="activeList"></div>
+    </section>
+
+    <section class="panel">
+      <div class="status-line">
+        <h3>Connections</h3>
+        <button id="addBtn" type="button">Add</button>
+      </div>
+      <div class="connections" id="connections"></div>
+      <div class="toolbar" style="margin-top: 12px;">
+        <button class="primary" id="saveBtn" type="button">Save</button>
+        <label class="check"><input id="autoDiscovery" type="checkbox"> Auto discovery</label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="status-line">
+        <h3>Discovery</h3>
+        <label class="check"><input id="scanSubnet" type="checkbox"> Scan subnet</label>
+      </div>
+      <div class="toolbar" style="margin-top: 12px;">
+        <button id="discoverBtn" type="button">Discover</button>
+      </div>
+      <div class="discovered-list" id="discoveredList"></div>
+    </section>
+
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    const MODULE_ID = 'obs';
+    const configUrl = `/modules/${MODULE_ID}/config`;
+    const apiBase = `/modules/${MODULE_ID}/api`;
+    const state = {
+      config: { connections: [], autoDiscovery: true },
+      status: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function reportFrameHeight() {
+      const contentHeight = document.querySelector('.shell')?.getBoundingClientRect().height
+        || document.body.scrollHeight;
+      window.parent?.postMessage({
+        type: 'nyautomator:module-frame-height',
+        moduleId: MODULE_ID,
+        assetPath: 'tabs/settings.html',
+        height: contentHeight + 8
+      }, window.location.origin);
+    }
+
+    function setMessage(text, type) {
+      const el = $('message');
+      el.textContent = text || '';
+      el.className = `message ${type || ''}`.trim();
+      reportFrameHeight();
+    }
+
+    async function readJson(res) {
+      const text = await res.text();
+      if (!text)
+        return null;
+      try { return JSON.parse(text); }
+      catch { return text; }
+    }
+
+    async function api(path, options = {}) {
+      const res = await fetch(`${apiBase}${path}`, {
+        cache: 'no-store',
+        ...options,
+        headers: {
+          ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+          ...(options.headers || {})
+        }
+      });
+      const body = await readJson(res);
+      if (!res.ok)
+        throw new Error(body?.error || `Request failed: ${res.status}`);
+      return body;
+    }
+
+    async function loadConfig() {
+      const res = await fetch(configUrl, { cache: 'no-store' });
+      if (!res.ok)
+        throw new Error(`Config read failed: ${res.status}`);
+      const body = await readJson(res) || {};
+      state.config = {
+        connections: Array.isArray(body.connections) ? body.connections : [],
+        autoDiscovery: body.autoDiscovery !== false
+      };
+      renderConfig();
+    }
+
+    async function saveConfig() {
+      collectConfig();
+      const res = await fetch(configUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(state.config)
+      });
+      const body = await readJson(res);
+      if (!res.ok)
+        throw new Error(body?.error || 'Config save failed.');
+      setMessage('Saved OBS settings.', 'success');
+      await refreshStatus();
+    }
+
+    async function refreshStatus() {
+      state.status = await api('/status');
+      renderStatus();
+    }
+
+    function renderStatus() {
+      const status = state.status || {};
+      const connected = !!status.connected;
+      $('statusPill').textContent = connected ? 'Connected' : 'Disconnected';
+      $('statusPill').className = `pill ${connected ? 'success' : 'warning'}`;
+      $('summary').textContent = `${status.activeConnections || 0} active, ${status.configuredConnections || 0} configured`;
+
+      const active = Array.isArray(status.connections) ? status.connections : [];
+      $('activeList').innerHTML = active.length
+        ? active.map((connection) => `
+          <div class="list-item">
+            <span class="url">${escapeHtml(connection.url || 'Unknown OBS endpoint')}</span>
+            <button class="danger" type="button" data-disconnect="${escapeAttr(connection.url || '')}">Disconnect</button>
+          </div>
+        `).join('')
+        : '<div class="muted">No active OBS WebSocket connections.</div>';
+
+      document.querySelectorAll('[data-disconnect]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          await disconnect(button.getAttribute('data-disconnect'));
+        });
+      });
+
+      reportFrameHeight();
+    }
+
+    function renderConfig() {
+      $('autoDiscovery').checked = state.config.autoDiscovery !== false;
+      const connections = state.config.connections || [];
+      $('connections').innerHTML = connections.length
+        ? connections.map((connection, index) => connectionRow(connection, index)).join('')
+        : '<div class="muted">No configured OBS endpoints.</div>';
+      document.querySelectorAll('[data-remove]').forEach((button) => {
+        button.addEventListener('click', () => {
+          collectConfig();
+          state.config.connections.splice(Number(button.getAttribute('data-remove')), 1);
+          renderConfig();
+        });
+      });
+      reportFrameHeight();
+    }
+
+    function connectionRow(connection, index) {
+      return `
+        <div class="connection" data-row="${index}">
+          <input type="text" data-field="url" value="${escapeAttr(connection.url || '')}" placeholder="ws://127.0.0.1:4455">
+          <label class="check"><input type="checkbox" data-field="useMsgPack" ${connection.useMsgPack ? 'checked' : ''}> MsgPack</label>
+          <button class="danger" type="button" data-remove="${index}">Remove</button>
+        </div>
+      `;
+    }
+
+    function collectConfig() {
+      const rows = Array.from(document.querySelectorAll('[data-row]'));
+      const previousConnections = Array.isArray(state.config.connections) ? state.config.connections : [];
+      state.config.connections = rows.map((row, index) => ({
+        url: row.querySelector('[data-field="url"]').value.trim(),
+        pass: previousConnections[index]?.pass || '',
+        useMsgPack: row.querySelector('[data-field="useMsgPack"]').checked
+      })).filter((connection) => connection.url);
+      state.config.autoDiscovery = $('autoDiscovery').checked;
+    }
+
+    async function connect() {
+      collectConfig();
+      setMessage('Connecting to configured OBS endpoints...');
+      const result = await api('/connect', { method: 'POST', body: JSON.stringify({}) });
+      setMessage(`Connected ${result.connected || 0} endpoint(s).`, 'success');
+      await refreshStatus();
+    }
+
+    async function disconnect(url) {
+      if (!url)
+        return;
+      await api('/disconnect', { method: 'POST', body: JSON.stringify({ url }) });
+      setMessage('Disconnected OBS endpoint.', 'success');
+      await refreshStatus();
+    }
+
+    async function discover() {
+      setMessage('Scanning for OBS WebSocket endpoints...');
+      const result = await api('/discover', {
+        method: 'POST',
+        body: JSON.stringify({ scanSubnet: $('scanSubnet').checked })
+      });
+      renderDiscovered(result.endpoints || []);
+      setMessage(`Found ${result.found || 0} endpoint(s).`, 'success');
+    }
+
+    function renderDiscovered(endpoints) {
+      $('discoveredList').innerHTML = endpoints.length
+        ? endpoints.map((endpoint) => `
+          <div class="list-item">
+            <span class="url">${escapeHtml(endpoint.url)} ${endpoint.requiresAuth ? '<span class="muted">(password)</span>' : ''}</span>
+            <button type="button" data-add-url="${escapeAttr(endpoint.url)}" ${endpoint.alreadyConfigured ? 'disabled' : ''}>Add</button>
+          </div>
+        `).join('')
+        : '<div class="muted">No OBS WebSocket endpoints found.</div>';
+
+      document.querySelectorAll('[data-add-url]').forEach((button) => {
+        button.addEventListener('click', () => {
+          collectConfig();
+          state.config.connections.push({ url: button.getAttribute('data-add-url'), pass: '', useMsgPack: false });
+          renderConfig();
+        });
+      });
+
+      reportFrameHeight();
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[ch]);
+    }
+
+    function escapeAttr(value) {
+      return escapeHtml(value);
+    }
+
+    async function initialize() {
+      try {
+        await loadConfig();
+        await refreshStatus();
+        setMessage('');
+      } catch (error) {
+        setMessage(error.message || 'OBS settings failed to load.', 'error');
+      }
+    }
+
+    $('addBtn').addEventListener('click', () => {
+      collectConfig();
+      state.config.connections.push({ url: 'ws://127.0.0.1:4455', pass: '', useMsgPack: false });
+      renderConfig();
+    });
+    $('saveBtn').addEventListener('click', () => saveConfig().catch((error) => setMessage(error.message, 'error')));
+    $('connectBtn').addEventListener('click', () => connect().catch((error) => setMessage(error.message, 'error')));
+    $('refreshBtn').addEventListener('click', () => refreshStatus().catch((error) => setMessage(error.message, 'error')));
+    $('discoverBtn').addEventListener('click', () => discover().catch((error) => setMessage(error.message, 'error')));
+
+    window.addEventListener('load', initialize);
+    if ('ResizeObserver' in window)
+      new ResizeObserver(reportFrameHeight).observe(document.body);
+  </script>
+</body>
+</html>

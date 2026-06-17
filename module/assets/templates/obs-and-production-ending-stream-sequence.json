@@ -1,0 +1,66 @@
+{
+  "$schema": "nyautomator.template.v1",
+  "id": "obs-and-production-ending-stream-sequence",
+  "kind": "automation-workflow",
+  "title": "Ending stream sequence",
+  "group": "OBS And Production",
+  "summary": "button -> chat goodbye -> switch scene -> stop recording -> clear overlays.",
+  "description": "Ending stream sequence: button -> chat goodbye -> switch scene -> stop recording -> clear overlays.",
+  "rootOnly": true,
+  "generatedFrom": "docs/template-ideas.md",
+  "triggers": [
+    {
+      "id": "trigger-1",
+      "actionType": "Twitch.EventSub.stream.offline.1",
+      "actionConfig": {},
+      "actionName": "Stream Offline"
+    }
+  ],
+  "messageTemplate": "Stream ended. Running shutdown workflow.",
+  "constants": [
+    {
+      "key": "mediaPath",
+      "name": "Alert Media Path",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "audioPath",
+      "name": "Alert Audio Path",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "durationSeconds",
+      "name": "Alert Duration Seconds",
+      "value": 6,
+      "type": "float64"
+    },
+    {
+      "key": "playTextToSpeech",
+      "name": "Play Text To Speech",
+      "value": false,
+      "type": "boolean"
+    },
+    {
+      "key": "sceneName",
+      "name": "OBS Scene Name",
+      "value": "Ending",
+      "type": "string"
+    },
+    {
+      "key": "visualNodeId",
+      "name": "Visual Node ID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "steps": [
+    "alert",
+    "twitch-chat",
+    "obs-scene",
+    "obs-stop-record",
+    "visual-toggle-on",
+    "log"
+  ]
+}
