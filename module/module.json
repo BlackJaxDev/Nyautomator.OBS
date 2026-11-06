@@ -252,6 +252,144 @@
         "requiredModuleIds": [ "obs" ],
         "order": 427
       }
+    ],
+    "graphStepPresets": [
+      {
+        "id": "obs-scene",
+        "type": "OBS.SwitchScene",
+        "name": "Switch OBS Scene",
+        "config": {
+          "SceneName": ""
+        },
+        "bindings": {
+          "sceneName": "SceneName"
+        },
+        "order": 420
+      },
+      {
+        "id": "obs-start-record",
+        "type": "OBS.StartRecord",
+        "name": "Start OBS Recording",
+        "order": 421
+      },
+      {
+        "id": "obs-stop-record",
+        "type": "OBS.StopRecord",
+        "name": "Stop OBS Recording",
+        "order": 422
+      },
+      {
+        "id": "obs-start-stream",
+        "type": "OBS.StartStream",
+        "name": "Start OBS Stream",
+        "order": 423
+      },
+      {
+        "id": "obs-stop-stream",
+        "type": "OBS.StopStream",
+        "name": "Stop OBS Stream",
+        "order": 424
+      },
+      {
+        "id": "obs-mute-input",
+        "type": "OBS.SetInputMute",
+        "name": "Mute OBS Input",
+        "config": {
+          "InputName": "",
+          "InputMuted": true
+        },
+        "bindings": {
+          "inputName": "InputName"
+        },
+        "order": 425
+      },
+      {
+        "id": "obs-unmute-input",
+        "type": "OBS.SetInputMute",
+        "name": "Unmute OBS Input",
+        "config": {
+          "InputName": "",
+          "InputMuted": false
+        },
+        "bindings": {
+          "inputName": "InputName"
+        },
+        "order": 426
+      },
+      {
+        "id": "obs-input-volume",
+        "type": "OBS.SetInputVolume",
+        "name": "Set OBS Input Volume",
+        "config": {
+          "InputName": "",
+          "InputVolumeDb": 0
+        },
+        "bindings": {
+          "inputName": "InputName",
+          "inputVolumeDb": "InputVolumeDb"
+        },
+        "order": 427
+      },
+      {
+        "id": "obs-enable-source",
+        "type": "OBS.SetSceneItemEnabled",
+        "name": "Enable OBS Scene Item",
+        "config": {
+          "SceneName": "",
+          "SceneItemId": 0,
+          "SceneItemEnabled": true
+        },
+        "bindings": {
+          "sceneName": "SceneName",
+          "sceneItemId": "SceneItemId"
+        },
+        "order": 428
+      },
+      {
+        "id": "obs-disable-source",
+        "type": "OBS.SetSceneItemEnabled",
+        "name": "Disable OBS Scene Item",
+        "config": {
+          "SceneName": "",
+          "SceneItemId": 0,
+          "SceneItemEnabled": false
+        },
+        "bindings": {
+          "sceneName": "SceneName",
+          "sceneItemId": "SceneItemId"
+        },
+        "order": 429
+      },
+      {
+        "id": "obs-enable-filter",
+        "type": "OBS.SetSourceFilterEnabled",
+        "name": "Enable OBS Filter",
+        "config": {
+          "SourceName": "",
+          "FilterName": "",
+          "FilterEnabled": true
+        },
+        "bindings": {
+          "sourceName": "SourceName",
+          "filterName": "FilterName"
+        },
+        "order": 430
+      },
+      {
+        "id": "obs-disable-filter",
+        "type": "OBS.SetSourceFilterEnabled",
+        "name": "Disable OBS Filter",
+        "config": {
+          "SourceName": "",
+          "FilterName": "",
+          "FilterEnabled": false
+        },
+        "bindings": {
+          "sourceName": "SourceName",
+          "filterName": "FilterName"
+        },
+        "order": 431
+      }
     ]
   }
 }
